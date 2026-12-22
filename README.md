@@ -39,7 +39,7 @@ GitHub Pages builds from `main` at the repository root. The Gemfile uses the Git
 
 Edit the Markdown file in `_paper_notes/`, keeping the front matter. Add images under `images/papers/<slug>/` and use root-relative paths. `paper_year` is the original publication year; `note_updated` is the note's revision date. Set `note_status: in-progress` for unfinished notes. Keep `note_toc` in sync with the explicit heading anchors.
 
-Only reviewed content is copied from Notion; there is no automatic synchronization. Do not commit signed attachment URLs, private exports, or authentication information.
+Only reviewed content (status `요약완료`) is copied from Notion. New notes may be published by the scheduled ChatGPT task after format and asset checks; existing notes are not automatically overwritten. Do not commit signed attachment URLs, private exports, or authentication information.
 
 ## Attribution
 

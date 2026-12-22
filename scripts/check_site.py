@@ -69,11 +69,13 @@ for rel, page in pages.items():
                 errors.append(f'{rel}: missing anchor: {link}')
 
 notes = [p for key, p in pages.items() if key.startswith('paper-notes/') and key != 'paper-notes/index.html']
-if len(notes) != 6: errors.append(f'expected 6 notes, got {len(notes)}')
-if sum(p.figures for p in notes) != 52: errors.append('expected 52 migrated figures')
+source_notes = list((Path(__file__).resolve().parent.parent / '_paper_notes').glob('*.md'))
+expected_figures = sum(len(re.findall(r'<figure(?:\s[^>]*)?>', p.read_text(encoding='utf-8'))) for p in source_notes)
+if len(notes) != len(source_notes): errors.append(f'expected {len(source_notes)} notes, got {len(notes)}')
+if sum(p.figures for p in notes) != expected_figures: errors.append(f'expected {expected_figures} migrated figures')
 if not all((root / p).is_file() for p in ('index.html', 'cv/index.html', 'paper-notes/index.html', '404.html', 'sitemap.xml')):
     errors.append('missing required page or sitemap')
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
-print(f'PASS: {len(pages)} HTML pages, {len(notes)} notes, 52 figures, {sum(p.math for p in notes)} inline equations; local targets, anchors, metadata and placeholders checked.')
+print(f'PASS: {len(pages)} HTML pages, {len(notes)} notes, {expected_figures} figures, {sum(p.math for p in notes)} inline equations; local targets, anchors, metadata and placeholders checked.')
