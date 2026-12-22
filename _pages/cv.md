@@ -33,6 +33,14 @@ Undergraduate, School of Electrical Engineering
 
 ## Undergraduate Research Experience
 
+### SSL Lab, KAIST — Undergraduate Individual Research
+
+Advisor: Prof. Hoi-Jun Yoo
+
+<p class="cv-date">December 2026–Present</p>
+
+- Currently studying Transformer and large language model (LLM) architectures in preparation for research on energy-efficient AI processors.
+
 ### FuST Lab, KAIST — Undergraduate Individual Research
 
 Advisor: Prof. Kyungmin Kim
